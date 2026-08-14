@@ -158,24 +158,36 @@
                 </strong>
             </p>
 
-            <form
-                method="post"
-                action="{{ path('app_checkout') }}"
-                data-turbo="false"
-            >
-                <input
-                    type="hidden"
-                    name="_token"
-                    value="{{ csrf_token('checkout') }}"
-                >
+            <div class="cart-summary-actions">
 
-                <button
-                    type="submit"
-                    class="button checkout-button"
+                <a
+                    href="{{ path('app_products') }}"
+                    class="button continue-shopping-button"
                 >
-                    FINALISER MA COMMANDE
-                </button>
-            </form>
+                    CONTINUER MES ACHATS
+                </a>
+
+                <form
+                    method="post"
+                    action="{{ path('app_checkout') }}"
+                    data-turbo="false"
+                >
+                    <input
+                        type="hidden"
+                        name="_token"
+                        value="{{ csrf_token('checkout') }}"
+                    >
+
+                    <button
+                        type="submit"
+                        class="button checkout-button"
+                    >
+                        FINALISER MA COMMANDE
+                    </button>
+
+                </form>
+
+            </div>
 
         </div>
 
