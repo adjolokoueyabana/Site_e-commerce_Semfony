@@ -1,0 +1,203 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Panier - Stubborn
+{% endblock %}
+
+{% block body %}
+
+<section class="cart-page">
+
+    <h1>Votre panier</h1>
+
+    {% if cart is not empty %}
+
+        <div class="cart-list">
+
+            {% for item in cart %}
+
+                <article class="cart-item">
+
+                    <div class="cart-item-image-container">
+
+                        <img
+                            src="{{ asset('images/products/' ~ item.product.image) }}"
+                            alt="{{ item.product.name }}"
+                            class="cart-item-image"
+                        >
+
+                    </div>
+
+                    <div class="cart-item-information">
+
+                        <p>
+                            <strong>Nom :</strong>
+                            {{ item.product.name }}
+                        </p>
+
+                        <p>
+                            <strong>Prix :</strong>
+                            {{ item.product.price|number_format(2, ',', ' ') }} €
+                        </p>
+
+                        <p>
+                            <strong>Taille :</strong>
+                            {{ item.size }}
+                        </p>
+
+                        <div class="cart-quantity-block">
+
+                            <strong>Quantité :</strong>
+
+                            <div class="cart-quantity-controls">
+
+                                <form
+                                    method="post"
+                                    action="{{ path('app_cart_update', { key: item.key }) }}"
+                                >
+                                    <input
+                                        type="hidden"
+                                        name="_token"
+                                        value="{{ csrf_token('update_cart_' ~ item.key) }}"
+                                    >
+
+                                    <input
+                                        type="hidden"
+                                        name="quantity"
+                                        value="{{ item.quantity - 1 }}"
+                                    >
+
+                                    <button
+                                        type="submit"
+                                        class="cart-quantity-button"
+                                        aria-label="Diminuer la quantité"
+                                    >
+                                        −
+                                    </button>
+                                </form>
+
+                                <span class="cart-quantity-value">
+                                    {{ item.quantity }}
+                                </span>
+
+                                <form
+                                    method="post"
+                                    action="{{ path('app_cart_update', { key: item.key }) }}"
+                                >
+                                    <input
+                                        type="hidden"
+                                        name="_token"
+                                        value="{{ csrf_token('update_cart_' ~ item.key) }}"
+                                    >
+
+                                    <input
+                                        type="hidden"
+                                        name="quantity"
+                                        value="{{ item.quantity + 1 }}"
+                                    >
+
+                                    <button
+                                        type="submit"
+                                        class="cart-quantity-button"
+                                        aria-label="Augmenter la quantité"
+                                    >
+                                        +
+                                    </button>
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                        <p>
+                            <strong>Stock disponible :</strong>
+                            {{ item.product.getStockForSize(item.size) }}
+                        </p>
+
+                        <p>
+                            <strong>Sous-total :</strong>
+                            {{ item.subtotal|number_format(2, ',', ' ') }} €
+                        </p>
+
+                    </div>
+
+                    <div class="cart-item-actions">
+
+                        <form
+                            method="post"
+                            action="{{ path('app_cart_remove', { key: item.key }) }}"
+                        >
+                            <input
+                                type="hidden"
+                                name="_token"
+                                value="{{ csrf_token('remove_cart_' ~ item.key) }}"
+                            >
+
+                            <button
+                                type="submit"
+                                class="button cart-remove-button"
+                            >
+                                SUPPRIMER
+                            </button>
+                        </form>
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="cart-summary">
+
+            <p class="cart-total">
+                <strong>
+                    TOTAL :
+                    {{ total|number_format(2, ',', ' ') }} €
+                </strong>
+            </p>
+
+            <form
+                method="post"
+                action="{{ path('app_checkout') }}"
+                data-turbo="false"
+            >
+                <input
+                    type="hidden"
+                    name="_token"
+                    value="{{ csrf_token('checkout') }}"
+                >
+
+                <button
+                    type="submit"
+                    class="button checkout-button"
+                >
+                    FINALISER MA COMMANDE
+                </button>
+            </form>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-cart">
+
+            <p>
+                Votre panier est vide.
+            </p>
+
+            <a
+                href="{{ path('app_products') }}"
+                class="button"
+            >
+                VOIR LA BOUTIQUE
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

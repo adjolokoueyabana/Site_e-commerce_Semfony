@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Commande validée - Stubborn
+{% endblock %}
+
+{% block body %}
+
+<section class="checkout-result">
+
+    <div class="checkout-result-box">
+
+        <h1>
+            Merci pour votre commande !
+        </h1>
+
+        <p>
+            Votre paiement a bien été accepté.
+        </p>
+
+        {% if order is defined and order %}
+
+            <p>
+                <strong>
+                    Commande n° {{ order.id }}
+                </strong>
+            </p>
+
+            <p>
+                Total :
+                {{ order.total|number_format(2, ',', ' ') }} €
+            </p>
+
+            <p>
+                Statut :
+                {{ order.status }}
+            </p>
+
+        {% endif %}
+
+        <p>
+            Votre panier a été vidé.
+        </p>
+
+        <a
+            href="{{ path('app_products') }}"
+            class="button"
+        >
+            RETOURNER À LA BOUTIQUE
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

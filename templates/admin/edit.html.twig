@@ -1,0 +1,108 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Modifier {{ product.name }} - Stubborn
+{% endblock %}
+
+{% block body %}
+
+<section class="admin-page">
+
+    <div class="admin-header">
+
+        <h1>
+            Modifier {{ product.name }}
+        </h1>
+
+        <a
+            href="{{ path('app_admin_products') }}"
+            class="admin-back-link"
+        >
+            Retour au back-office
+        </a>
+
+    </div>
+
+
+    <section class="admin-add-section">
+
+        {{ form_start(productForm, {
+            attr: {
+                class: 'admin-product-form'
+            }
+        }) }}
+
+            <div class="admin-form-grid">
+
+                <div class="admin-form-field">
+                    {{ form_label(productForm.name) }}
+                    {{ form_widget(productForm.name) }}
+                    {{ form_errors(productForm.name) }}
+                </div>
+
+                <div class="admin-form-field">
+                    {{ form_label(productForm.price) }}
+                    {{ form_widget(productForm.price) }}
+                    {{ form_errors(productForm.price) }}
+                </div>
+
+                <div class="admin-form-field">
+                    {{ form_label(productForm.image) }}
+                    {{ form_widget(productForm.image) }}
+                    {{ form_help(productForm.image) }}
+                    {{ form_errors(productForm.image) }}
+                </div>
+
+                <div class="admin-form-field admin-checkbox">
+                    {{ form_widget(productForm.isFeatured) }}
+                    {{ form_label(productForm.isFeatured) }}
+                </div>
+
+            </div>
+
+
+            <div class="admin-stock-grid">
+
+                <div>
+                    {{ form_label(productForm.stockXs) }}
+                    {{ form_widget(productForm.stockXs) }}
+                    {{ form_errors(productForm.stockXs) }}
+                </div>
+
+                <div>
+                    {{ form_label(productForm.stockS) }}
+                    {{ form_widget(productForm.stockS) }}
+                    {{ form_errors(productForm.stockS) }}
+                </div>
+
+                <div>
+                    {{ form_label(productForm.stockM) }}
+                    {{ form_widget(productForm.stockM) }}
+                    {{ form_errors(productForm.stockM) }}
+                </div>
+
+                <div>
+                    {{ form_label(productForm.stockL) }}
+                    {{ form_widget(productForm.stockL) }}
+                    {{ form_errors(productForm.stockL) }}
+                </div>
+
+                <div>
+                    {{ form_label(productForm.stockXl) }}
+                    {{ form_widget(productForm.stockXl) }}
+                    {{ form_errors(productForm.stockXl) }}
+                </div>
+
+            </div>
+
+            <div class="admin-form-actions">
+                {{ form_widget(productForm.save) }}
+            </div>
+
+        {{ form_end(productForm) }}
+
+    </section>
+
+</section>
+
+{% endblock %}

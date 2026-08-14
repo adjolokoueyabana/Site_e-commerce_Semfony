@@ -1,0 +1,187 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Commandes - Stubborn
+{% endblock %}
+
+{% block body %}
+
+<section class="admin-page">
+
+    <div class="admin-header">
+
+        <h1>Back-office</h1>
+
+        <p>
+            Administration de la boutique Stubborn
+        </p>
+
+    </div>
+
+
+    {# =========================
+       NAVIGATION ADMIN
+       ========================= #}
+
+    <nav class="admin-navigation">
+
+        <a
+            href="{{ path('app_admin_products') }}"
+            class="admin-navigation-link"
+        >
+            Gestion des produits
+        </a>
+
+        <a
+            href="{{ path('app_admin_orders') }}"
+            class="admin-navigation-link active"
+        >
+            Commandes
+        </a>
+
+    </nav>
+
+
+    {# =========================
+       COMMANDES
+       ========================= #}
+
+    <section class="admin-orders-section">
+
+        <h2>Commandes clients</h2>
+
+        {% if orders is not empty %}
+
+            <div class="admin-orders-list">
+
+                {% for order in orders %}
+
+                    <article class="admin-order-card">
+
+                        <div class="admin-order-header">
+
+                            <p>
+                                <strong>
+                                    Commande n° {{ order.id }}
+                                </strong>
+                            </p>
+
+                            <p>
+                                {{ order.createdAt|date('d/m/Y H:i') }}
+                            </p>
+
+                        </div>
+
+
+                        <div class="admin-order-information">
+
+                            <p>
+                                <strong>Client :</strong>
+                                {{ order.user.name }}
+                            </p>
+
+                            <p>
+                                <strong>E-mail :</strong>
+                                {{ order.user.email }}
+                            </p>
+
+                            {% if order.user.deliveryAddress %}
+
+                                <p>
+                                    <strong>
+                                        Adresse de livraison :
+                                    </strong>
+
+                                    {{ order.user.deliveryAddress }}
+                                </p>
+
+                            {% endif %}
+
+                            <p>
+                                <strong>Total :</strong>
+
+                                {{ order.total|number_format(
+                                    2,
+                                    ',',
+                                    ' '
+                                ) }} €
+                            </p>
+
+                            <p>
+                                <strong>Statut :</strong>
+
+                                {% if order.status == 'paid' %}
+                                    Payée
+                                {% else %}
+                                    {{ order.status }}
+                                {% endif %}
+                            </p>
+
+                        </div>
+
+
+                        <div class="admin-order-items">
+
+                            <h3>
+                                Produits commandés
+                            </h3>
+
+                            {% for item in order.orderItems %}
+
+                                <div class="admin-order-item">
+
+                                    <span class="admin-order-product">
+
+                                        <strong>
+                                            {{ item.product.name }}
+                                        </strong>
+
+                                    </span>
+
+                                    <span>
+                                        Taille :
+                                        {{ item.size }}
+                                    </span>
+
+                                    <span>
+                                        Quantité :
+                                        {{ item.quantity }}
+                                    </span>
+
+                                    <span>
+                                        {{ item.unitPrice|number_format(
+                                            2,
+                                            ',',
+                                            ' '
+                                        ) }} €
+                                    </span>
+
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="admin-no-orders">
+
+                <p>
+                    Aucune commande enregistrée.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</section>
+
+{% endblock %}

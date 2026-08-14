@@ -1,0 +1,106 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Connexion - Stubborn
+{% endblock %}
+
+{% block body %}
+
+<section class="auth-section">
+
+    <div class="auth-container login-container">
+
+        <h1>Se connecter</h1>
+
+        {% if error %}
+            <div class="form-error">
+                Identifiants incorrects.
+            </div>
+        {% endif %}
+
+        <form method="post">
+
+            <div class="form-group">
+                <label for="username">
+                    Adresse mail
+                </label>
+
+                <input
+                    type="email"
+                    value="{{ last_username }}"
+                    name="_username"
+                    id="username"
+                    autocomplete="email"
+                    required
+                    autofocus
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">
+                    Mot de passe
+                </label>
+
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        name="_password"
+                        id="password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        data-password-target="password"
+                        aria-label="Afficher le mot de passe"
+                    >
+                        👁
+                    </button>
+                </div>
+            </div>
+
+            <input
+                type="hidden"
+                name="_csrf_token"
+                value="{{ csrf_token('authenticate') }}"
+            >
+
+            <div class="form-actions">
+                <button
+                    class="button login-button"
+                    type="submit"
+                >
+                    Se connecter
+                </button>
+            </div>
+
+        </form>
+
+        <p class="forgot-password">
+            <a href="#">
+                Mot de passe oublié
+            </a>
+        </p>
+
+        <hr>
+
+        <p class="auth-link">
+            Pas encore inscrit ?
+        </p>
+
+        <p class="auth-link">
+            <a
+                href="{{ path('app_register') }}"
+                class="button"
+            >
+                Créer un compte
+            </a>
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

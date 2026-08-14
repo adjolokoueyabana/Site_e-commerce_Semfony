@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Accueil - Stubborn
+{% endblock %}
+
+{% block body %}
+
+<section class="featured-products">
+
+    <div class="featured-grid">
+
+        {% for product in featuredProducts %}
+
+            <article class="product-card">
+
+                <div class="product-image-container">
+
+                    <img
+                        src="{{ asset('images/products/' ~ product.image) }}"
+                        alt="{{ product.name }}"
+                        class="product-image"
+                    >
+
+                </div>
+
+                <div class="product-card-content">
+
+                    <p class="product-name">
+                        {{ product.name }}
+                    </p>
+
+                    <p class="product-price">
+                        {{ product.price|number_format(2, ',', ' ') }} €
+                    </p>
+
+                    {% if app.user %}
+
+                        <a
+                            href="{{ path('app_product_show', { id: product.id }) }}"
+                            class="button button-view"
+                        >
+                            VOIR
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            </article>
+
+        {% else %}
+
+            <p>
+                Aucun produit mis en avant pour le moment.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,104 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Inscription - Stubborn
+{% endblock %}
+
+{% block body %}
+
+<section class="auth-section">
+
+    <div class="auth-container">
+
+        <h1>Inscription</h1>
+
+        {{ form_start(registrationForm) }}
+
+            <div class="form-group">
+                {{ form_label(registrationForm.name) }}
+                {{ form_widget(registrationForm.name) }}
+                {{ form_errors(registrationForm.name) }}
+            </div>
+
+            <div class="form-group">
+                {{ form_label(registrationForm.email) }}
+                {{ form_widget(registrationForm.email) }}
+                {{ form_errors(registrationForm.email) }}
+            </div>
+
+            <div class="form-group">
+                {{ form_label(registrationForm.deliveryAddress) }}
+                {{ form_widget(registrationForm.deliveryAddress) }}
+                {{ form_errors(registrationForm.deliveryAddress) }}
+            </div>
+
+            <div class="form-group">
+                {{ form_label(registrationForm.plainPassword.first) }}
+
+                <div class="password-wrapper">
+                    {{ form_widget(
+                        registrationForm.plainPassword.first,
+                        {
+                            attr: {
+                                class: 'password-input'
+                            }
+                        }
+                    ) }}
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        data-password-target="{{ registrationForm.plainPassword.first.vars.id }}"
+                        aria-label="Afficher le mot de passe"
+                    >
+                        👁
+                    </button>
+                </div>
+
+                {{ form_errors(registrationForm.plainPassword.first) }}
+            </div>
+
+            <div class="form-group">
+                {{ form_label(registrationForm.plainPassword.second) }}
+
+                <div class="password-wrapper">
+                    {{ form_widget(
+                        registrationForm.plainPassword.second,
+                        {
+                            attr: {
+                                class: 'password-input'
+                            }
+                        }
+                    ) }}
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        data-password-target="{{ registrationForm.plainPassword.second.vars.id }}"
+                        aria-label="Afficher le mot de passe"
+                    >
+                        👁
+                    </button>
+                </div>
+
+                {{ form_errors(registrationForm.plainPassword.second) }}
+            </div>
+
+            <div class="form-actions">
+                {{ form_widget(registrationForm.submit) }}
+            </div>
+
+        {{ form_end(registrationForm) }}
+
+        <p class="auth-link">
+            Déjà inscrit ?
+            <a href="{{ path('app_login') }}">
+                Se connecter
+            </a>
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

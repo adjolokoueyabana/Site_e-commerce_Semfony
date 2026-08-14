@@ -1,0 +1,104 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Boutique - Stubborn
+{% endblock %}
+
+{% block body %}
+
+<section class="products-page">
+
+    {# =========================
+       FILTRE PAR PRIX
+       ========================= #}
+
+    <aside class="price-filter">
+
+        <h1>Fourchette de prix</h1>
+
+        <a
+            href="{{ path('app_products') }}"
+            class="{{ selectedPriceRange is empty ? 'selected' : '' }}"
+        >
+            Tous les produits
+        </a>
+
+        <a
+            href="{{ path('app_products', { price: '10-29' }) }}"
+            class="{{ selectedPriceRange == '10-29' ? 'selected' : '' }}"
+        >
+            10 à 29 €
+        </a>
+
+        <a
+            href="{{ path('app_products', { price: '29-35' }) }}"
+            class="{{ selectedPriceRange == '29-35' ? 'selected' : '' }}"
+        >
+            29 à 35 €
+        </a>
+
+        <a
+            href="{{ path('app_products', { price: '35-50' }) }}"
+            class="{{ selectedPriceRange == '35-50' ? 'selected' : '' }}"
+        >
+            35 à 50 €
+        </a>
+
+    </aside>
+
+
+    {# =========================
+       LISTE DES PRODUITS
+       ========================= #}
+
+    <div class="products-list">
+
+        {% for product in products %}
+
+            <article class="product-card">
+
+                <div class="product-image-container">
+
+                    <img
+                        src="{{ asset('images/products/' ~ product.image) }}"
+                        alt="{{ product.name }}"
+                        class="product-image"
+                    >
+
+                </div>
+
+
+                <div class="product-card-content">
+
+                    <p class="product-name">
+                        {{ product.name }}
+                    </p>
+
+                    <p class="product-price">
+                        {{ product.price|number_format(2, ',', ' ') }} €
+                    </p>
+
+                    <a
+                        href="{{ path('app_product_show', { id: product.id }) }}"
+                        class="button button-view"
+                    >
+                        VOIR
+                    </a>
+
+                </div>
+
+            </article>
+
+        {% else %}
+
+            <p class="no-products">
+                Aucun produit ne correspond à cette fourchette de prix.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

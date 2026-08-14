@@ -1,0 +1,280 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Gestion des produits - Stubborn
+{% endblock %}
+
+{% block body %}
+
+<section class="admin-page">
+
+    <div class="admin-header">
+
+        <h1>Back-office</h1>
+
+        <p>
+            Administration de la boutique Stubborn
+        </p>
+
+    </div>
+
+
+    {# =========================
+       NAVIGATION ADMIN
+       ========================= #}
+
+    <nav class="admin-navigation">
+
+        <a
+            href="{{ path('app_admin_products') }}"
+            class="admin-navigation-link active"
+        >
+            Gestion des produits
+        </a>
+
+        <a
+            href="{{ path('app_admin_orders') }}"
+            class="admin-navigation-link"
+        >
+            Commandes
+        </a>
+
+    </nav>
+
+
+    {# =========================
+       AJOUT PRODUIT
+       ========================= #}
+
+    <section class="admin-add-section">
+
+        <h2>Ajouter un sweat-shirt</h2>
+
+        {{ form_start(addProductForm, {
+            attr: {
+                class: 'admin-product-form'
+            }
+        }) }}
+
+            <div class="admin-form-grid">
+
+                <div class="admin-form-field">
+
+                    {{ form_label(addProductForm.name) }}
+                    {{ form_widget(addProductForm.name) }}
+                    {{ form_errors(addProductForm.name) }}
+
+                </div>
+
+
+                <div class="admin-form-field">
+
+                    {{ form_label(addProductForm.price) }}
+                    {{ form_widget(addProductForm.price) }}
+                    {{ form_errors(addProductForm.price) }}
+
+                </div>
+
+
+                <div class="admin-form-field">
+
+                    {{ form_label(addProductForm.image) }}
+                    {{ form_widget(addProductForm.image) }}
+                    {{ form_help(addProductForm.image) }}
+                    {{ form_errors(addProductForm.image) }}
+
+                </div>
+
+
+                <div class="admin-form-field admin-checkbox">
+
+                    {{ form_widget(addProductForm.isFeatured) }}
+                    {{ form_label(addProductForm.isFeatured) }}
+
+                </div>
+
+            </div>
+
+
+            <div class="admin-stock-grid">
+
+                <div>
+                    {{ form_label(addProductForm.stockXs) }}
+                    {{ form_widget(addProductForm.stockXs) }}
+                    {{ form_errors(addProductForm.stockXs) }}
+                </div>
+
+                <div>
+                    {{ form_label(addProductForm.stockS) }}
+                    {{ form_widget(addProductForm.stockS) }}
+                    {{ form_errors(addProductForm.stockS) }}
+                </div>
+
+                <div>
+                    {{ form_label(addProductForm.stockM) }}
+                    {{ form_widget(addProductForm.stockM) }}
+                    {{ form_errors(addProductForm.stockM) }}
+                </div>
+
+                <div>
+                    {{ form_label(addProductForm.stockL) }}
+                    {{ form_widget(addProductForm.stockL) }}
+                    {{ form_errors(addProductForm.stockL) }}
+                </div>
+
+                <div>
+                    {{ form_label(addProductForm.stockXl) }}
+                    {{ form_widget(addProductForm.stockXl) }}
+                    {{ form_errors(addProductForm.stockXl) }}
+                </div>
+
+            </div>
+
+
+            <div class="admin-form-actions">
+
+                {{ form_widget(addProductForm.save) }}
+
+            </div>
+
+        {{ form_end(addProductForm) }}
+
+    </section>
+
+
+    {# =========================
+       CATALOGUE
+       ========================= #}
+
+    <section class="admin-products-section">
+
+        <h2>Gestion des produits</h2>
+
+        <div class="admin-products-list">
+
+            {% for product in products %}
+
+                <article class="admin-product-card">
+
+                    <div class="admin-product-image">
+
+                        <img
+                            src="{{ asset('images/products/' ~ product.image) }}"
+                            alt="{{ product.name }}"
+                        >
+
+                    </div>
+
+
+                    <div class="admin-product-data">
+
+                        <h3>
+                            {{ product.name }}
+                        </h3>
+
+                        <p>
+                            <strong>Prix :</strong>
+                            {{ product.price|number_format(2, ',', ' ') }} €
+                        </p>
+
+                        <p>
+                            <strong>Image :</strong>
+                            {{ product.image }}
+                        </p>
+
+                        <p>
+                            <strong>Mis en avant :</strong>
+                            {{ product.isFeatured ? 'Oui' : 'Non' }}
+                        </p>
+
+
+                        <div class="admin-stock-display">
+
+                            <span>
+                                XS : {{ product.stockXs }}
+                            </span>
+
+                            <span>
+                                S : {{ product.stockS }}
+                            </span>
+
+                            <span>
+                                M : {{ product.stockM }}
+                            </span>
+
+                            <span>
+                                L : {{ product.stockL }}
+                            </span>
+
+                            <span>
+                                XL : {{ product.stockXl }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="admin-product-actions">
+
+                        <a
+                            href="{{ path(
+                                'app_admin_product_edit',
+                                {
+                                    id: product.id
+                                }
+                            ) }}"
+                            class="button"
+                        >
+                            MODIFIER
+                        </a>
+
+
+                        <form
+                            method="post"
+                            action="{{ path(
+                                'app_admin_product_delete',
+                                {
+                                    id: product.id
+                                }
+                            ) }}"
+                            data-turbo="false"
+                            onsubmit="return confirm('Voulez-vous vraiment supprimer ce produit ?');"
+                        >
+
+                            <input
+                                type="hidden"
+                                name="_token"
+                                value="{{ csrf_token(
+                                    'delete_product_' ~ product.id
+                                ) }}"
+                            >
+
+                            <button
+                                type="submit"
+                                class="button admin-delete-button"
+                            >
+                                SUPPRIMER
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </article>
+
+            {% else %}
+
+                <p>
+                    Aucun produit dans le catalogue.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</section>
+
+{% endblock %}

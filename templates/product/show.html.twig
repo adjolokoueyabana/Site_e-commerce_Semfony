@@ -1,0 +1,106 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    {{ product.name }} - Stubborn
+{% endblock %}
+
+{% block body %}
+
+<section class="product-detail-page">
+
+    <div class="product-detail">
+
+        <div class="product-detail-image-container">
+
+            <img
+                src="{{ asset('images/products/' ~ product.image) }}"
+                alt="{{ product.name }}"
+                class="product-detail-image"
+            >
+
+        </div>
+
+
+        <div class="product-detail-information">
+
+            <div class="product-detail-data">
+
+                <p>
+                    <strong>Nom</strong>
+                </p>
+
+                <p>
+                    {{ product.name }}
+                </p>
+
+                <p>
+                    <strong>Prix</strong>
+                </p>
+
+                <p>
+                    {{ product.price|number_format(2, ',', ' ') }} €
+                </p>
+
+            </div>
+
+
+            <form
+                method="post"
+                action="{{ path('app_product_show', { id: product.id }) }}"
+                class="add-to-cart-form"
+            >
+
+                <label for="size">
+                    Taille
+                </label>
+
+                <select
+                    name="size"
+                    id="size"
+                    required
+                >
+
+                    <option value="">
+                        Choisir une taille
+                    </option>
+
+                    {% for size in sizes %}
+
+                        {% set stock = product.getStockForSize(size) %}
+
+                        <option
+                            value="{{ size }}"
+                            {{ stock <= 0 ? 'disabled' : '' }}
+                        >
+                            {{ size }}
+                            {% if stock <= 0 %}
+                                - Indisponible
+                            {% endif %}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <input
+                    type="hidden"
+                    name="_token"
+                    value="{{ csrf_token('add_to_cart_' ~ product.id) }}"
+                >
+
+                <button
+                    type="submit"
+                    class="button add-to-cart-button"
+                >
+                    AJOUTER AU PANIER
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
