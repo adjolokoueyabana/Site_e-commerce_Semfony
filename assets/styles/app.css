@@ -1,3 +1,4 @@
+
 /* =========================================================
    STUBBORN - STYLE GLOBAL
    ========================================================= */
@@ -460,6 +461,22 @@ a {
 
     font-size: 25px;
     font-weight: 600;
+}
+
+/* Bouton de création de compte depuis la page de connexion */
+
+.auth-link .register-link-button {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.auth-link .register-link-button:visited {
+    color: #ffffff;
+}
+
+.auth-link .register-link-button:hover {
+    color: #ffffff;
+    text-decoration: none;
 }
 
 .login-container {
@@ -1012,6 +1029,35 @@ a {
 
 .checkout-button {
     min-width: 220px;
+}
+
+/* =========================================================
+   ACTIONS DU PANIER (bouton Continuer mes achats)
+   ========================================================= */
+
+.cart-summary-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+
+    gap: 15px;
+}
+
+.cart-summary-actions form {
+    margin: 0;
+}
+
+.continue-shopping-button {
+    border-color: var(--color-border-dark);
+
+    color: var(--color-text);
+    background-color: var(--color-surface);
+}
+
+.continue-shopping-button:hover {
+    color: #ffffff;
+    background-color: var(--color-primary);
 }
 
 .empty-cart {
@@ -1783,6 +1829,19 @@ a {
     .cart-item-image-container {
         width: 150px;
         height: 150px;
+    }
+
+    .cart-summary-actions {
+        width: 100%;
+
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .cart-summary-actions .button,
+    .cart-summary-actions form,
+    .cart-summary-actions form .button {
+        width: 100%;
     }
 
     .admin-page {
